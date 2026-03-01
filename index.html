@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Herbs & Spices Assessment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="lockout-container" class="container" style="display: none; text-align: center;">
+        <h2 style="color: #ef4444;">Access Denied</h2>
+        <p>You have already completed this assessment.</p>
+        <p><strong>Previous Score: </strong><span id="lockout-score"></span></p>
+    </div>
+
+    <div id="setup-container" class="container">
+        <h1>Herbs & Spices Assessment</h1>
+        <p class="subtitle">Please enter your details to begin.</p>
+        <div class="warning-box">
+            <strong>⚠️ Anti-Cheat Active:</strong> Leaving this app or switching tabs during the quiz will result in a violation.
+        </div>
+        <input type="text" id="student-name" placeholder="Full Name" autocomplete="off" required>
+        <input type="text" id="student-course" placeholder="Course & Section" autocomplete="off" required>
+        <button class="primary-btn" onclick="startQuiz()">Start Assessment</button>
+    </div>
+
+    <div id="quiz-container" class="container" style="display: none;">
+        <div class="header">
+            <span id="violation-count" class="violation-text">Violations: 0/3</span>
+            <span id="progress" class="progress-text">Question 1 of 25</span>
+        </div>
+        
+        <div class="progress-bar-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div id="question-box">
+            <h3 id="question-text">Loading question...</h3>
+            <div id="options-container">
+                </div>
+        </div>
+    </div>
+
+    <div id="result-container" class="container" style="display: none;">
+        <h2>Assessment Complete</h2>
+        <p class="subtitle">Your results have been recorded.</p>
+        <div id="result-details">
+            <p><strong>Name:</strong> <span id="res-name"></span></p>
+            <p><strong>Course:</strong> <span id="res-course"></span></p>
+            <p><strong>Score:</strong> <span id="res-score"></span></p>
+            <p><strong>Remark:</strong> <span id="res-remark"></span></p>
+        </div>
+        <p class="footer-note" id="saving-status">Saving to database...</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
