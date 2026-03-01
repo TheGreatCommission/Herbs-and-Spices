@@ -8,8 +8,10 @@
 }
 
 body {
-    background: linear-gradient(135deg, #fbcfe8 0%, #a78bfa 50%, #93c5fd 100%);
+    /* Updated background: warm off-white to resemble the logo's inner field */
+    background: #FCF6EB;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
@@ -52,15 +54,17 @@ input {
 }
 
 input:focus { 
-    border-color: #a78bfa; 
+    /* Updated: border color to match logo's red */
+    border-color: #D92317; 
     outline: none; 
-    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.1); 
+    box-shadow: 0 0 0 3px rgba(217, 35, 23, 0.1); 
 }
 
 /* Buttons */
 button.primary-btn {
     width: 100%;
-    background-color: #111827;
+    /* Updated: background color to match logo's red */
+    background-color: #D92317;
     color: white;
     border: none;
     padding: 16px;
@@ -72,7 +76,8 @@ button.primary-btn {
     transition: all 0.2s;
 }
 
-button.primary-btn:hover { background-color: #374151; }
+/* Updated: hover state for the primary button */
+button.primary-btn:hover { background-color: #B01C12; }
 
 .option-btn {
     display: block;
@@ -91,9 +96,10 @@ button.primary-btn:hover { background-color: #374151; }
 }
 
 .option-btn:hover { 
-    background: #fdf2f8; 
-    border-color: #fbcfe8; 
-    color: #be185d; 
+    /* Updated: hover effect for options to match the logo's red */
+    background: #FFF8F1; /* Subtle warm cream highlight */
+    border-color: #D92317; 
+    color: #D92317; /* Red text on hover */
 }
 
 /* Header & Progress */
@@ -117,7 +123,8 @@ button.primary-btn:hover { background-color: #374151; }
 
 .progress-bar {
     height: 100%;
-    background: linear-gradient(90deg, #ec4899, #8b5cf6); 
+    /* Updated progress bar color to a solid red from the logo */
+    background: #D92317;
     width: 0%;
     transition: width 0.3s ease;
 }
@@ -133,7 +140,7 @@ button.primary-btn:hover { background-color: #374151; }
 
 #result-details p { margin-bottom: 10px; color: #4b5563; font-size: 1rem;}
 #result-details strong { color: #111827; }
-.footer-note { text-align: center; font-weight: 600; font-size: 0.95rem; margin-top: 20px; }
+.footer-note { text-align: center; color: #9ca3af; font-size: 0.85rem; margin-top: 20px; }
 
 /* Mobile Responsiveness */
 @media (max-width: 480px) {
@@ -143,4 +150,23 @@ button.primary-btn:hover { background-color: #374151; }
     h3 { font-size: 1.1rem; }
     .option-btn { padding: 14px; font-size: 15px; }
     button.primary-btn { padding: 14px; font-size: 15px; }
+}
+
+/* App Footer Styling */
+.app-footer {
+    margin-top: 30px; /* Gives breathing room between the quiz and footer */
+    text-align: center;
+    font-size: 0.85rem;
+    color: #4b5563; /* A dark, soft gray that contrasts well against the background */
+    font-weight: 500;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: 4px; /* Space between the text lines */
+}
+
+/* Optional: Make the engineered line stand out a bit */
+.app-footer span:last-child {
+    font-weight: 700;
+    color: #1f2937; 
 }
