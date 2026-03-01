@@ -3,7 +3,7 @@
 const SUPABASE_URL = 'https://ulvvodlzgzinabdiwhqu.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVsdnZvZGx6Z3ppbmFiZGl3aHF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIzMzc0ODksImV4cCI6MjA4NzkxMzQ4OX0.2waN5PvWeZXv9hICj4j8UjV3T1Fn8ldaNk28upbnd5s';
 
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // --- 2. QUESTION DATA ---
 const questions = [
@@ -164,7 +164,8 @@ async function endQuiz(remark) {
 
     // --- SEND TO SUPABASE ---
     try {
-        const { error } = await supabase
+        // CHANGE THIS LINE: Use 'supabaseClient' instead of 'supabase'
+        const { error } = await supabaseClient
             .from('quiz_results')
             .insert([
                 { 
